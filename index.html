@@ -55,6 +55,32 @@ section.tint{background:var(--band)}
 .card p{font-size:16px}
 .src{font-size:14px;color:var(--muted)}
 .todo{background:var(--band);color:var(--muted);padding:0 4px;border-bottom:1px dashed var(--blue)}
+.pubgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+a.pub{text-decoration:none}
+.pub{display:flex;align-items:center;gap:10px;background:var(--band);border-radius:12px;padding:14px 16px;font-weight:600;font-size:15px;line-height:1.3;color:var(--navy)}
+a.pub:hover{background:var(--pale)}
+.pub::before{content:"";flex:none;width:10px;height:10px;border-radius:50%;background:var(--blue);box-shadow:0 0 0 4px var(--pale)}
+@media(max-width:900px){.pubgrid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:420px){.pubgrid{grid-template-columns:1fr}}
+.cards.study{grid-template-columns:repeat(2,1fr);gap:16px}
+.cards.study .card{flex-direction:row;align-items:center;gap:18px;padding:16px}
+.cards.study .ph{flex:none;width:130px;height:130px;aspect-ratio:1;margin:0}
+.cards.study .stack{gap:6px;min-width:0}
+@media(max-width:760px){.cards.study{grid-template-columns:1fr}.cards.study .ph{width:96px;height:96px}}
+.charts{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+.charts figure{margin:0;display:flex;flex-direction:column;gap:8px}
+.chart{display:block;width:100%;height:auto;border-radius:12px;background:#fff;border:1px solid var(--line)}
+.charts figcaption{font-size:14px;color:var(--muted)}
+.linkgrid{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}
+.lcol{display:flex;flex-direction:column;gap:20px}
+.lpanel{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:22px 22px 10px}
+.lpanel h2{font-size:22px;margin-bottom:8px}
+.lrow{display:flex;flex-direction:column;gap:2px;padding:13px 0;border-top:1px solid var(--line);text-decoration:none;color:var(--ink)}
+.lrow strong{color:var(--blue)}
+.lrow span{font-size:15px;color:var(--muted)}
+.lrow:hover strong{text-decoration:underline}
+.lnote{font-size:15px;color:var(--muted);border-top:1px solid var(--line);padding:13px 0;margin:0}
+@media(max-width:760px){.linkgrid{grid-template-columns:1fr}}
 ul.plain{margin:0;padding-left:22px;display:flex;flex-direction:column;gap:8px}
 .tablebox{overflow-x:auto}
 table{border-collapse:collapse;width:100%;min-width:600px;font-size:16px}
@@ -229,8 +255,8 @@ form.fb select,form.fb textarea{border-radius:10px}
     <h2>What nobody tells you</h2>
     <p>Picked from our survey of current students.</p>
     <div class="cards">
-      <div class="card"><h3>Study in the morning</h3><p>Mornings came up as the best time to get a seat in the library.</p><span class="src">Source: student survey</span></div>
-      <div class="card"><h3>Dennistoun for flats</h3><p>It was the area students mentioned most for renting after first year.</p><span class="src">Source: student survey</span></div>
+      <div class="card"><h3>Study in the morning</h3><p>Early morning was the best time for a seat in the library. Tip: go just before the hour, when people have left for lectures but the next lot has not arrived.</p><span class="src">Source: student survey</span></div>
+      <div class="card"><h3>Dennistoun for flats</h3><p>Dennistoun was the area students named most for renting after first year.</p><span class="src">Source: student survey</span></div>
       <div class="card"><h3>Join a club early</h3><p>Rowing, mountaineering and USM were named as standout clubs.</p><span class="src">Source: student survey</span></div>
     </div>
   </div></section>
@@ -242,8 +268,8 @@ form.fb select,form.fb textarea{border-radius:10px}
   <section class="band tint"><div class="wrap stack">
     <h2>Quick answers</h2>
     <ul class="plain">
-      <li><span class="todo">[Chris: the building most new students get lost finding]</span></li>
-      <li><span class="todo">[Chris: a way to cut between buildings indoors]</span></li>
+      <li>Graham Hills is difficult to navigate, so give yourself plenty of time to find your room before class.</li>
+      <li>Some buildings connect indoors: Thomas Graham to James Weir, James Weir to the Royal College, and the Learning and Teaching Building to the Union.</li>
       <li>Livingstone Tower and the library came up most often as places to study.</li>
     </ul>
     <p>Room codes on your timetable start with a building code, for example LT for Livingstone Tower. The university lists them all on its <a href="https://www.strath.ac.uk/professionalservices/estates/roombooking/buildingcodes/">building codes page</a>.</p>
@@ -257,13 +283,13 @@ form.fb select,form.fb textarea{border-radius:10px}
   </div></section>
   <section class="band tint"><div class="wrap stack">
     <h2>Best places to study</h2>
-    <p>Picked from what current students suggested.</p>
-    <div class="cards">
-      <div class="card"><img class="ph" data-img="library" alt="The university library" loading="lazy"><h3>Library</h3><p>All floors except floor 2.</p></div>
-      <div class="card"><img class="ph" data-img="livingstone-tower" alt="Livingstone Tower" loading="lazy"><h3>Livingstone Tower</h3><p>Often free rooms, on all floors.</p></div>
-      <div class="card"><img class="ph" data-img="stenhouse-wing" alt="Stenhouse Wing of the Business School" loading="lazy"><h3>Stenhouse Wing</h3><p>Floor 4 has a large computer room.</p></div>
-      <div class="card"><img class="ph" data-img="james-weir" alt="James Weir Building" loading="lazy"><h3>James Weir</h3><p>The computer rooms on floor 4 are often free.</p></div>
-      <div class="card"><img class="ph" data-img="learning-and-teaching" alt="Learning and Teaching Building" loading="lazy"><h3>Learning and Teaching</h3><p>A good place to meet groups and talk.</p></div>
+    <p>Picked from what students told us. The Stenhouse Wing and James Weir are tips from our own team.</p>
+    <div class="cards study">
+      <div class="card"><img class="ph" data-img="livingstone-tower" alt="Livingstone Tower" loading="lazy"><div class="stack"><h3>Livingstone Tower</h3><p>Often free rooms, on all floors.</p></div></div>
+      <div class="card"><img class="ph" data-img="library" alt="The university library" loading="lazy"><div class="stack"><h3>Library</h3><p>All floors except floor 2.</p></div></div>
+      <div class="card"><img class="ph" data-img="learning-and-teaching" alt="Learning and Teaching Building" loading="lazy"><div class="stack"><h3>Learning and Teaching</h3><p>A good place to meet groups and talk.</p></div></div>
+      <div class="card"><img class="ph" data-img="stenhouse-wing" alt="Stenhouse Wing of the Business School" loading="lazy"><div class="stack"><h3>Stenhouse Wing</h3><p>Floor 4 has a large computer room.</p><span class="src">Team tip</span></div></div>
+      <div class="card"><img class="ph" data-img="james-weir" alt="James Weir Building" loading="lazy"><div class="stack"><h3>James Weir</h3><p>The computer rooms on floor 4 are often free.</p><span class="src">Team tip</span></div></div>
     </div>
   </div></section>
 </div>
@@ -292,11 +318,14 @@ form.fb select,form.fb textarea{border-radius:10px}
   <section class="band"><div class="wrap stack">
     <h2>Survey favourites</h2>
     <div class="cards">
-      <div class="card"><img class="ph" data-img="roasters" alt="Roasters coffee shop" loading="lazy"><h3>Roasters</h3><span class="src">Coffee · Price: <span class="todo">[Ethan]</span></span><p>Most mentioned for coffee.</p></div>
-      <div class="card"><img class="ph" data-img="greggs" alt="Greggs near campus" loading="lazy"><h3>Greggs</h3><span class="src">Lunch · Price: <span class="todo">[Ethan]</span></span><p>The go-to cheap lunch.</p></div>
-      <div class="card"><img class="ph" data-img="the-ark" alt="The Ark bar" loading="lazy"><h3>The Ark</h3><span class="src">Drinks · Price: <span class="todo">[Ethan]</span></span><p>Mentioned for drinks.</p></div>
+      <div class="card"><img class="ph" data-img="roasters" alt="Roasters coffee shop" loading="lazy"><h3>Roasters</h3><span class="src">Coffee · Price: <span class="todo">[Ethan]</span></span><p>Mentioned most for coffee.</p></div>
+      <div class="card"><img class="ph" data-img="greggs" alt="Greggs near campus" loading="lazy"><h3>Greggs</h3><span class="src">Lunch · Price: <span class="todo">[Ethan]</span></span><p>Mentioned most for lunch.</p></div>
+      <div class="card"><img class="ph" data-img="the-ark" alt="The Ark bar" loading="lazy"><h3>The Ark</h3><span class="src">Drinks · Price: <span class="todo">[Ethan]</span></span><p>Mentioned for drinks and nights out.</p></div>
       <div class="card"><img class="ph" data-img="the-howgait" alt="The Howgait bar" loading="lazy"><h3>The Howgait</h3><span class="src">Drinks · Price: <span class="todo">[Ethan]</span></span><p>Mentioned for drinks.</p></div>
     </div>
+    <h2>Pubs students mentioned</h2>
+    <p>Tap a pub to open it in Google Maps.</p>
+    <div class="pubgrid"><a class="pub" href="https://www.google.com/maps/search/?api=1&query=The%20Counting%20House%20Wetherspoon%20pub%20Glasgow" target="_blank" rel="noopener">The Counting House (Wetherspoons)</a><a class="pub" href="https://www.google.com/maps/search/?api=1&query=The%20Ark%20pub%20Glasgow" target="_blank" rel="noopener">The Ark</a><a class="pub" href="https://www.google.com/maps/search/?api=1&query=The%20Howgait%20pub%20Glasgow" target="_blank" rel="noopener">The Howgait</a><a class="pub" href="https://www.google.com/maps/search/?api=1&query=The%20Tolbooth%20pub%20Glasgow" target="_blank" rel="noopener">The Tolbooth</a><a class="pub" href="https://www.google.com/maps/search/?api=1&query=Kittys%20pub%20Glasgow" target="_blank" rel="noopener">Kittys</a><a class="pub" href="https://www.google.com/maps/search/?api=1&query=Inn%20Deep%20pub%20Glasgow" target="_blank" rel="noopener">Inn Deep</a><a class="pub" href="https://www.google.com/maps/search/?api=1&query=Brel%20pub%20Glasgow" target="_blank" rel="noopener">Brel</a><a class="pub" href="https://www.google.com/maps/search/?api=1&query=Howling%20Wolf%20pub%20Glasgow" target="_blank" rel="noopener">Howling Wolf</a><a class="pub" href="https://www.google.com/maps/search/?api=1&query=Steps%20Bar%20pub%20Glasgow" target="_blank" rel="noopener">Steps Bar</a><a class="pub" href="https://www.google.com/maps/search/?api=1&query=Old%20Schoolhouse%20pub%20Glasgow" target="_blank" rel="noopener">Old Schoolhouse</a><a class="pub" href="https://www.google.com/maps/search/?api=1&query=Malones%20pub%20Glasgow" target="_blank" rel="noopener">Malones</a><a class="pub" href="https://www.google.com/maps/search/?api=1&query=Drum%20and%20Monkey%20pub%20Glasgow" target="_blank" rel="noopener">Drum and Monkey</a><a class="pub" href="https://www.google.com/maps/search/?api=1&query=Sloans%20pub%20Glasgow" target="_blank" rel="noopener">Sloans</a><a class="pub" href="https://www.google.com/maps/search/?api=1&query=Nice%20N%20Sleazy%20pub%20Glasgow" target="_blank" rel="noopener">Nice N Sleazy</a><a class="pub" href="https://www.google.com/maps/search/?api=1&query=Waxy%20O%27Connors%20pub%20Glasgow" target="_blank" rel="noopener">Waxy O'Connors</a><a class="pub" href="https://www.google.com/maps/search/?api=1&query=Katie%27s%20Bar%20pub%20Glasgow" target="_blank" rel="noopener">Katie's Bar</a></div>
     <p class="src">Source: student survey. Addresses and map pins still to add.</p>
   </div></section>
 </div>
@@ -305,6 +334,12 @@ form.fb select,form.fb textarea{border-radius:10px}
 <div class="page" id="p-housing">
   <div class="banner"><div class="wrap"><h1>Accommodation</h1><p>Halls for first year and the areas students move to afterwards.</p></div></div>
   <section class="band"><div class="wrap stack">
+    <h2>Private halls or a flat?</h2>
+    <p>Flats work out cheaper than private halls.</p>
+    <div class="cards">
+      <div class="card"><h3>Private halls</h3><p><strong>Pros:</strong> close to uni, ensuite, easy to meet people.</p><p><strong>Cons:</strong> small rooms, cold, thin walls so you hear everything, large flats with lots of people, small kitchens.</p><span class="src">Source: student survey</span></div>
+      <div class="card"><h3>Private flats</h3><p><strong>Pros:</strong> more room, cheaper rent, fewer people, you choose your flatmates.</p><p><strong>Cons:</strong> bills cost extra, can be far away, tenements are cold and damp, can be hard to find.</p><span class="src">Source: student survey</span></div>
+    </div>
     <h2>Halls students mentioned</h2>
     <div class="cards">
       <div class="card"><img class="ph" data-img="birkbeck-court" alt="Birkbeck Court halls" loading="lazy"><h3>Birkbeck Court</h3><p><span class="todo">[Chris: pros and cons]</span></p></div>
@@ -320,6 +355,8 @@ form.fb select,form.fb textarea{border-radius:10px}
         <tr><td>Dennistoun</td><td><span class="todo">[add]</span></td><td><span class="todo">[add]</span></td><td>Most common choice in our survey</td><td><span class="todo">[add]</span></td></tr>
         <tr><td>Merchant City</td><td><span class="todo">[add]</span></td><td><span class="todo">[add]</span></td><td><span class="todo">[add]</span></td><td><span class="todo">[add]</span></td></tr>
         <tr><td>Garnethill</td><td><span class="todo">[add]</span></td><td><span class="todo">[add]</span></td><td><span class="todo">[add]</span></td><td><span class="todo">[add]</span></td></tr>
+        <tr><td>Cowcaddens</td><td><span class="todo">[add]</span></td><td><span class="todo">[add]</span></td><td>Named by a few students</td><td><span class="todo">[add]</span></td></tr>
+        <tr><td>South Side</td><td><span class="todo">[add]</span></td><td><span class="todo">[add]</span></td><td>Named by one student</td><td><span class="todo">[add]</span></td></tr>
         <tr><td>West End</td><td><span class="todo">[add]</span></td><td><span class="todo">[add]</span></td><td><span class="todo">[add]</span></td><td><span class="todo">[add]</span></td></tr>
       </tbody>
     </table></div>
@@ -333,29 +370,46 @@ form.fb select,form.fb textarea{border-radius:10px}
   <div class="banner"><div class="wrap"><h1>Societies and Strath Union</h1><p>How to join a club or society, and which memberships you need.</p></div></div>
   <section class="band"><div class="wrap stack">
     <h2>How to join</h2>
+    <h3>A society</h3>
     <ol class="plain">
-      <li><span class="todo">[Chris: step 1]</span></li>
-      <li><span class="todo">[Chris: step 2]</span></li>
-      <li><span class="todo">[Chris: step 3]</span></li>
+      <li>Go to the Find a Society page on the Strath Union website. There are around 200 societies for courses, hobbies and identities.</li>
+      <li>Read the society's page for what it does and when it meets.</li>
+      <li>Click "become a member".</li>
+      <li>If the society charges a fee, complete the checkout. Some charge a small fee to fund their year. If cost is a worry, the Union has a Participation Fund so nobody misses out.</li>
+    </ol>
+    <h3>A sports club</h3>
+    <ol class="plain">
+      <li>Buy a Sports Union membership online from 1 September. You can buy it at any point in the year.</li>
+      <li>Pick a club. One membership lets you join any of the 50 sports clubs.</li>
+      <li>Check the club's page for any extra fee. Some clubs add a joining fee for kit and equipment.</li>
     </ol>
     <h2>Which memberships you need</h2>
     <div class="tablebox"><table>
       <thead><tr><th>Membership</th><th>Who needs it</th><th>Cost</th></tr></thead>
       <tbody>
-        <tr><td>Society membership</td><td><span class="todo">[add]</span></td><td><span class="todo">[check official page]</span></td></tr>
-        <tr><td>Sports Union</td><td><span class="todo">[add]</span></td><td><span class="todo">[check official page]</span></td></tr>
-        <tr><td>Gym</td><td><span class="todo">[add]</span></td><td><span class="todo">[check official page]</span></td></tr>
+        <tr><td>Society membership</td><td>Students joining a society. Strathclyde students get a standard membership. Associate is for non-Strathclyde students.</td><td>Set by each society. Some are free (SNP Society) and others charge a few pounds (Travel Society was £10.30 for the year)</td></tr>
+        <tr><td>Sports Union</td><td>Anyone joining a sports club. One membership covers all clubs.</td><td>£30 for the full year, or £20 for one semester</td></tr>
+        <tr><td>Club extras</td><td>Some clubs only</td><td>Varies. Rowing was £66.25 for novices and £91.25 for seniors for the full year. Clubs that train in Strathclyde Sport also charge £4 a session unless you have a gym membership.</td></tr>
+        <tr><td>Gym (Strathclyde Sport)</td><td>Anyone who wants to use the gym. The Sports Union does not include it.</td><td>£193 for the year, or £117 for a semester (2026/27 prices)</td></tr>
       </tbody>
     </table></div>
+    <p class="src">Prices change each year. Check the official pages before you pay.</p>
   </div></section>
   <section class="band tint"><div class="wrap stack">
     <h2>Clubs students rated</h2>
     <div class="cards">
-      <div class="card"><h3>USM</h3><p><span class="todo">[why students like it]</span></p></div>
-      <div class="card"><h3>Rowing</h3><p><span class="todo">[why students like it]</span></p></div>
-      <div class="card"><h3>Mountaineering</h3><p><span class="todo">[why students like it]</span></p></div>
+      <div class="card"><h3>USM (Strathclyde Motorsport)</h3><p>The university's Formula Student team. Every year it designs, builds, markets and races a single-seater car. It started in 1999 as Scotland's first Formula Student team, and it takes students from many departments, not only engineering.</p></div>
+      <div class="card"><h3>Rowing</h3><p>Four squads, including novice squads for complete beginners. Training is a short walk from campus on Glasgow Green, and the club has its own boathouse with a strength and conditioning gym.</p></div>
+      <div class="card"><h3>Swimming and Water Polo</h3><p>One club for both sports, open to beginners and experienced players as long as you have a basic level of swimming. Water polo trains on Monday and Friday nights, and matches are on Wednesday afternoons. Socials are usually on Wednesday nights.</p></div>
+      <div class="card"><h3>Mountaineering</h3><p>One of the most active clubs. It climbs at the local wall and crags and heads to the Scottish mountains. Most of the planning happens in the club's Facebook group.</p></div>
     </div>
-    <p>Official pages: <a href="https://www.strathunion.com/">Strath Union</a> and <a href="https://www.strath.ac.uk/strathclydesport/">Strathclyde Sport</a>.</p>
+<h2>Official links</h2>
+    <div class="tiles">
+      <a class="tile" href="https://www.strathunion.com/groups/find-a-society/"><strong>Find a society</strong><span>Browse around 200 societies and join online</span></a>
+      <a class="tile" href="https://www.strathunion.com/sports-union/"><strong>Sports Union</strong><span>Buy your membership and pick a club</span></a>
+      <a class="tile" href="https://www.strath.ac.uk/strathclydesport/membership"><strong>Gym membership</strong><span>Strathclyde Sport prices and options</span></a>
+      <a class="tile" href="https://www.strathunion.com/"><strong>Strath Union</strong><span>Events, advice and everything else</span></a>
+    </div>
   </div></section>
 </div>
 
@@ -363,14 +417,43 @@ form.fb select,form.fb textarea{border-radius:10px}
 <div class="page" id="p-gym">
   <div class="banner"><div class="wrap"><h1>Gym and library</h1><p>Opening hours from the official pages, and quiet times from students.</p></div></div>
   <section class="band"><div class="wrap stack">
+    <h2>Opening hours and quiet times</h2>
     <div class="tablebox"><table>
-      <thead><tr><th>Place</th><th>Opening hours</th><th>Quietest</th><th>Busiest</th></tr></thead>
+      <thead><tr><th>Place</th><th>Opening hours</th><th>Quietest</th></tr></thead>
       <tbody>
-        <tr><td>Library (Curran Building)</td><td><span class="todo">[from official page]</span></td><td>Mornings, per the survey</td><td><span class="todo">[add]</span></td></tr>
-        <tr><td>Strathclyde Sport gym</td><td><span class="todo">[from official page]</span></td><td><span class="todo">[from survey]</span></td><td><span class="todo">[add]</span></td></tr>
+        <tr><td>Library (Curran Building)</td><td>Semester 1: Monday to Friday 7am to midnight, Saturday and Sunday 9am to 9pm. Open 24 hours in assessment periods, for example 7 to 18 December 2026.</td><td>Early morning, according to students. Go just before the hour, when people have left for lectures but the next group has not arrived.</td></tr>
+        <tr><td>Strathclyde Sport (gym and pool)</td><td>Monday to Friday 7am to 10pm, Saturday and Sunday 9am to 6pm</td><td>Gym: before 9am, according to students. Strathclyde Sport's own data says 8am to 10am and 9pm to 10pm. Pool: 9am to 11am and 6pm to 8pm.</td></tr>
       </tbody>
     </table></div>
-    <p class="src">Hours change around exams and holidays. Always check the official page.</p>
+    <div class="charts">
+      <figure><img class="chart" data-img="gym-busy-times" alt="Strathclyde Sport chart of the gym's busy and quiet times by hour" loading="lazy"><figcaption>Gym: busy and quiet times by hour. Source: Strathclyde Sport.</figcaption></figure>
+      <figure><img class="chart" data-img="pool-busy-times" alt="Strathclyde Sport chart of the swimming pool's busy and quiet times by hour" loading="lazy"><figcaption>Pool: busy and quiet times by hour. Source: Strathclyde Sport.</figcaption></figure>
+    </div>
+    <p class="src">Hours change around exams and holidays, and the library is shut on some dates. Check StrathApp or the official pages, and do not trust the hours shown in Google Maps.</p>
+  </div></section>
+  <section class="band tint"><div class="wrap stack">
+    <h2>The gym</h2>
+    <div class="cards">
+      <div class="card"><h3>What you get</h3><p>A gym with over 180 workout stations, a 25-metre pool with sauna and steam room, two squash courts, sports halls and more than 50 fitness classes a week.</p></div>
+      <div class="card"><h3>Cost</h3><p>Student membership is £193 for the year or £117 for a semester (2026/27 prices). Two gym kickstart sessions with a member of the team are included.</p></div>
+      <div class="card"><h3>Live in uni halls?</h3><p>Students in the university's halls get a Strathclyde Sport membership automatically. Activate it at reception with your student card.</p></div>
+      <div class="card"><h3>Joining a sports club</h3><p>The Sports Union membership does not include the gym. Clubs that train at Strathclyde Sport charge £4 a session unless you are a gym member.</p></div>
+    </div>
+  </div></section>
+  <section class="band"><div class="wrap stack">
+    <h2>The library</h2>
+    <div class="cards">
+      <div class="card"><h3>Where it is</h3><p>The Andersonian Library is in the Curran Building, 101 St James Road. The Curran Building has a lift.</p></div>
+      <div class="card"><h3>Computers and rooms</h3><p>There are over 800 computers in the library, plus bookable group rooms and study spaces.</p></div>
+      <div class="card"><h3>Coffee</h3><p>There is a small take-away cafe just outside the library, in the foyer of the Curran Building.</p></div>
+      <div class="card"><h3>Exam season</h3><p>The library opens 24 hours a day in assessment periods, so you can study through the night before an exam.</p></div>
+    </div>
+    <h2>Official links</h2>
+    <div class="tiles">
+      <a class="tile" href="https://www.strath.ac.uk/professionalservices/library/openinghours/"><strong>Library opening hours</strong><span>Day-by-day hours and 24-hour dates</span></a>
+      <a class="tile" href="https://www.strath.ac.uk/strathclydesport/"><strong>Strathclyde Sport</strong><span>Gym, pool, classes and timetables</span></a>
+      <a class="tile" href="https://www.strath.ac.uk/strathclydesport/membership"><strong>Gym membership</strong><span>Student prices and options</span></a>
+    </div>
   </div></section>
 </div>
 
@@ -379,12 +462,23 @@ form.fb select,form.fb textarea{border-radius:10px}
   <div class="banner"><div class="wrap"><h1>Money</h1><p>Ways to spend less in Glasgow, and where to get help if money is tight.</p></div></div>
   <section class="band"><div class="wrap stack">
     <div class="cards">
-      <div class="card"><h3>Student discounts</h3><p>UNiDAYS, Totum and the Young Scot card. <span class="todo">[Paúl: what each is best for]</span></p></div>
-      <div class="card"><h3>Travel</h3><p>Under-22s living in Scotland can apply for free bus travel. <span class="todo">[Paúl: railcards and subway]</span></p></div>
-      <div class="card"><h3>Weekly costs</h3><p><span class="todo">[Paúl: rough weekly budget]</span></p></div>
-      <div class="card"><h3>Cheap food shopping</h3><p><span class="todo">[Paúl: shops near campus]</span></p></div>
-      <div class="card"><h3>Part-time jobs</h3><p><span class="todo">[Paúl: where to look]</span></p></div>
-      <div class="card"><h3>If money is tight</h3><p><span class="todo">[Paúl: university support and funds, with official links]</span></p></div>
+      <div class="card"><h3>Student discounts</h3><p>UNiDAYS and Student Beans are free to sign up to, and Totum has a free basic membership as well as paid upgrades. Check what a paid card costs before you buy it. Many bars and restaurants also have their own student discount, so always ask.</p></div>
+      <div class="card"><h3>Buses</h3><p>If you are under 22 and live in Scotland, bus travel across Scotland is free. You need a National Entitlement Card or Young Scot card with free bus travel added, which you apply for at getyournec.scot. Students over 21 can still get discounted student tickets from First Bus.</p></div>
+      <div class="card"><h3>Trains</h3><p>A 16-25 Railcard costs £35 for a year, or £80 for three, and takes a third off train fares. Full-time students aged 26 or over can get one too.</p></div>
+      <div class="card"><h3>Subway</h3><p>There is no student discount on the Subway, but a Smartcard or zone card can cut the cost. The campus is about a 10-minute walk from two main rail stations, Buchanan Bus Station and the Subway.</p></div>
+      <div class="card"><h3>Cheap food on campus</h3><p>University catering has meal deals and a £1.50 lunch pot, and Strath Union sells a not-for-profit dish for £2.25 in The Terrace. Jamie's Pantry on the second floor of the Union, above Roasters, is free for anyone to use.</p></div>
+      <div class="card"><h3>Budgeting</h3><p>Strath Union's money pages have budgeting guides, including a link to the Save the Student budget sheet. Break your loan into weekly amounts so the first payment lasts.</p></div>
+      <div class="card"><h3>Part-time jobs</h3><p>The Strath Union JobShop and the Careers Service's MyCareerHub advertise part-time work. The university and the Union recommend working no more than 20 hours a week during semester. Jobs run by Strath Union itself, such as cafe, kitchen and reception work, are open to students.</p></div>
+      <div class="card"><h3>If money is tight</h3><p>The Student Money Support Team runs the Discretionary Fund (non-repayable top-ups for UK students facing severe financial difficulty), an Emergency Aid Fund (a short-term, interest-free loan) and a Housing Support Fund. EU and international students can apply to the Lady Eileen McDonald fund instead. Strath Union's Advice Hub gives free, confidential advice on money, housing and study.</p></div>
+    </div>
+    <h2>Official links</h2>
+    <div class="tiles">
+      <a class="tile" href="https://www.strath.ac.uk/professionalservices/studentfinancialsupport/"><strong>Student Money Support</strong><span>Funds, emergency loans and advice from the university</span></a>
+      <a class="tile" href="https://www.strathunion.com/support/money/"><strong>Advice Hub: money</strong><span>Free, confidential help from Strath Union</span></a>
+      <a class="tile" href="https://www.strathunion.com/jobs"><strong>Strath Union JobShop</strong><span>Part-time and seasonal jobs</span></a>
+      <a class="tile" href="https://www.strath.ac.uk/studywithus/feesfunding/costoflivingforstudents"><strong>Cost of living help</strong><span>Cheap food, funds and budgeting from the university</span></a>
+      <a class="tile" href="https://www.mygov.scot/under-22-bus-pass/apply-for-bus-pass"><strong>Under 22 bus pass</strong><span>How to apply for free bus travel</span></a>
+      <a class="tile" href="https://www.scotrail.co.uk/offers/railcards"><strong>16-25 Railcard</strong><span>ScotRail railcards and prices</span></a>
     </div>
   </div></section>
 </div>
@@ -392,18 +486,9 @@ form.fb select,form.fb textarea{border-radius:10px}
 <!-- LINKS -->
 <div class="page" id="p-links">
   <div class="banner"><div class="wrap"><h1>Useful links</h1><p>The official pages you will use most, and what each one is for.</p></div></div>
-  <section class="band"><div class="wrap stack">
-    <div class="tablebox"><table>
-      <thead><tr><th>Link</th><th>What it is for</th></tr></thead>
-      <tbody>
-        <tr><td><a href="https://classes.myplace.strath.ac.uk/">MyPlace</a></td><td>Class pages, lecture notes and coursework submission</td></tr>
-        <tr><td><a href="https://pegasus.strath.ac.uk/">Pegasus</a></td><td>Registration, results and your student record</td></tr>
-        <tr><td><a href="https://www.strath.ac.uk/professionalservices/estates/roombooking/buildingcodes/">Building codes</a></td><td>Work out which building a room code is in</td></tr>
-        <tr><td><a href="https://www.strathunion.com/">Strath Union</a></td><td>Societies, events and advice</td></tr>
-        <tr><td><a href="https://www.strath.ac.uk/strathclydesport/">Strathclyde Sport</a></td><td>Gym membership, classes and sports clubs</td></tr>
-        <tr><td><span class="todo">[Paúl: library, IT help, student support, timetables]</span></td><td></td></tr>
-      </tbody>
-    </table></div>
+  <section class="band tint"><div class="wrap stack">
+    <div class="linkgrid"><div class="lcol"><div class="lpanel"><h2>For your course</h2><a class="lrow" href="https://classes.myplace.strath.ac.uk/"><strong>MyPlace</strong><span>Class pages, lecture notes and coursework submission</span></a><a class="lrow" href="https://pegasus.strath.ac.uk/"><strong>Pegasus</strong><span>Registration, results and your student record</span></a><a class="lrow" href="https://www.strath.ac.uk/professionalservices/estates/timetables/personalisedtimetables/"><strong>Timetables</strong><span>Your personal timetable and web timetables by module</span></a><a class="lrow" href="https://www.strath.ac.uk/studywithus/mobileapp/"><strong>StrathApp</strong><span>Your student ID, library card and campus maps on your phone</span></a><a class="lrow" href="https://www.strath.ac.uk/professionalservices/estates/roombooking/buildingcodes/"><strong>Building codes</strong><span>Work out which building a room code is in</span></a></div><div class="lpanel"><h2>Help and support</h2><a class="lrow" href="https://www.strathunion.com/advice/"><strong>Advice Hub</strong><span>Free, independent advice on studies, housing and money</span></a><a class="lrow" href="https://www.strath.ac.uk/professionalservices/disabilityandwellbeing"><strong>Disability and Wellbeing</strong><span>Wellbeing appointments, counselling and disability support</span></a><a class="lrow" href="https://www.strath.ac.uk/professionalservices/studentfinancialsupport/"><strong>Student Money Support</strong><span>Funds, emergency loans and money advice</span></a><a class="lrow" href="https://www.strathunion.com/support/healthandwellbeing/supportservices"><strong>Mental health services</strong><span>Counselling and 24/7 support options listed by Strath Union</span></a></div></div><div class="lcol"><div class="lpanel"><h2>Library and IT</h2><a class="lrow" href="https://www.strath.ac.uk/professionalservices/library/openinghours/"><strong>Library opening hours</strong><span>Day-by-day hours and 24-hour dates</span></a><a class="lrow" href="https://www.strath.ac.uk/professionalservices/informationservices/libraryithelp/"><strong>Library and IT help</strong><span>Help with computers, Wi-Fi, printing and finding resources</span></a><a class="lrow" href="https://www.strath.ac.uk/professionalservices/informationservices/studentguide"><strong>IT student guide</strong><span>Logging in, email and getting started with IT</span></a><p class="lnote">For library or IT questions, email help@strath.ac.uk or phone 0141 548 4444. You can also go to the enquiry desk on Level 3 of the library.</p></div><div class="lpanel"><h2>Clubs, sport and jobs</h2><a class="lrow" href="https://www.strathunion.com/"><strong>Strath Union</strong><span>Events, societies, advice and shop</span></a><a class="lrow" href="https://www.strathunion.com/groups/find-a-society/"><strong>Find a society</strong><span>Browse and join societies</span></a><a class="lrow" href="https://www.strathunion.com/sports-union/"><strong>Sports Union</strong><span>Join a sports club</span></a><a class="lrow" href="https://www.strath.ac.uk/strathclydesport/"><strong>Strathclyde Sport</strong><span>Gym, pool and fitness classes</span></a><a class="lrow" href="https://www.strathunion.com/jobs"><strong>Strath Union JobShop</strong><span>Part-time and seasonal jobs</span></a><a class="lrow" href="https://www.strath.ac.uk/professionalservices/careers/aboutus/faqs/aboutthecareersservice"><strong>Careers Service</strong><span>CV checks, careers advice and internships</span></a></div></div></div>
+    <p class="src">Links go to official university and Strath Union pages. Pages move around, so tell us on the About page if one stops working.</p>
   </div></section>
 </div>
 
@@ -411,7 +496,7 @@ form.fb select,form.fb textarea{border-radius:10px}
 <div class="page" id="p-about">
   <div class="banner"><div class="wrap"><h1>About us</h1><p>Who made this site and how to tell us what is missing.</p></div></div>
   <section class="band"><div class="wrap stack">
-    <p>Strath Unfiltered is a student project for the ME538 Professional Skills module, made by Ethan, Calum, Harrison, Paúl and Chris. The advice comes from a survey of current students.</p>
+    <p>Strath Unfiltered is a student project for the ME538 Professional Skills module. The advice comes from a survey of current students.</p>
     <p><strong>This is not official university advice.</strong> For anything important, check the official pages linked on each page.</p>
   </div></section>
   <section class="band tint"><div class="wrap stack">
@@ -441,32 +526,34 @@ var CATS={b:{name:'Campus buildings',c:'background:#14213D;color:#fff;border-col
  g:{name:'Gym and library',c:'background:#fff;color:#14213D;border-color:#14213D'},
  u:{name:'Union',c:'background:#C7D7EE;color:#14213D;border-color:#2F5D9E'}};
 var P=[
- ['b','Royal College Building','RC',55.8611,-4.2462,'204 George Street. Assembly hall on level 4.'],
- ['b','James Weir Building','JW',55.8622,-4.2459,''],
- ['b','Thomas Graham Building','TG',55.8629,-4.2462,''],
- ['b','Henry Dyer Building','HD',55.8618,-4.2449,''],
- ['b','McCance Building','MC',55.8613,-4.2446,'16 Richmond Street.'],
- ['b','Collins Building','CL',55.8610,-4.2444,''],
- ['b','Livingstone Tower','LT',55.8610,-4.2436,'26 Richmond Street. Computer and Information Sciences, Mathematics and Statistics.'],
- ['b','Graham Hills Building','GH',55.8606,-4.2422,'40-50 George Street.'],
- ['b','John Anderson Building','JA',55.8616,-4.2416,''],
- ['b','Learning and Teaching Building','TL',55.8619,-4.2437,''],
- ['b','Sir William Duncan Wing','DW',55.8626,-4.2428,''],
- ['b','Business School (Cathedral Street and Stenhouse Wings)','CW / SW',55.8630,-4.2437,'Strathclyde Business School.','Strathclyde Business School'],
- ['b','Technology and Innovation Centre','TC',55.8604,-4.2436,''],
- ['b','SIPBS (Robertson and Hamnett Wings)','AB / HW',55.8629,-4.2400,'','Strathclyde Institute of Pharmacy and Biomedical Sciences'],
- ['b','Wolfson Centre','WC',55.8621,-4.2408,''],
- ['b','Lord Todd Building','AQ',55.8625,-4.2390,''],
+ ['b','Royal College Building','RC',55.8611,-4.2462,'Very old building. Commonly used for large lectures because of its large, modern lecture halls. Electrical Engineering laboratories are in the building. Assembly hall on level 4. Address: 204 George Street.'],
+ ['b','James Weir Building','JW',55.8622,-4.2459,'Home to the Strathclyde Engineering Faculty. Civil, Mechanical and Aerospace labs are on the ground floor. Connected to the Royal College.'],
+ ['b','Thomas Graham Building','TG',55.8629,-4.2462,'Mostly used by the Chemistry department. Connected to James Weir.'],
+ ['b','Henry Dyer Building','HD',55.8618,-4.2449,'Home to the Naval Architecture department. Unless you are studying that degree, you will likely never go into this building.'],
+ ['b','McCance Building','MC',55.8613,-4.2446,'Opened in 1964 as the library. Now the first place to go for student business and university administration. Address: 16 Richmond Street.'],
+ ['b','Collins Building','CL',55.8610,-4.2444,'Small building between Livingstone Tower and the McCance Building. Sometimes used for tutorials, but not often.'],
+ ['b','Livingstone Tower','LT',55.8610,-4.2436,'Great building for finding a room for group study sessions or project meetings. Upper floors are used by the Maths and Statistics department. Home to the Mature Students Association. Address: 26 Richmond Street.'],
+ ['b','Graham Hills Building','GH',55.8606,-4.2422,'Large building with many lecture halls and tutorial rooms. Difficult to navigate, so give yourself plenty of time to find the room before your class. Address: 40-50 George Street.'],
+ ['b','John Anderson Building','JA',55.8616,-4.2416,'Large lecture halls underground.'],
+ ['b','Learning and Teaching Building','TL',55.8619,-4.2437,'New building on campus. Large lecture halls and study spaces. Connected to the Strathclyde Union.'],
+ ['b','Sir William Duncan Wing','DW',55.8626,-4.2428,'Linked to the Strathclyde Business School, and home to many of the business departments.'],
+ ['b','Cathedral Street Wing (Business School)','CW',55.8632,-4.2440,'Very large and new building. Mainly used by the Strathclyde Business School, but other faculties use it too for its large computer suites.','Strathclyde Business School'],
+ ['b','Stenhouse Wing (Business School)','SW',55.8629,-4.2434,'Home to the Strathclyde Business School. One of the newest buildings on campus, with large computer rooms used by many departments.','Strathclyde Business School'],
+ ['b','Technology and Innovation Centre','TC',55.8604,-4.2436,'Nine-storey research building where university researchers work with industry partners. Open-plan offices, labs and three lecture theatres.'],
+ ['b','Robertson Wing','AB',55.8629,-4.2400,'Mainly home to the Strathclyde Institute of Pharmacy and Biomedical Sciences (SIPBS). Has a large lecture hall, AB101 (Central Pool).','Strathclyde Institute of Pharmacy and Biomedical Sciences'],
+ ['b','Hamnett Wing','HW',55.8627,-4.2396,'Part of the Strathclyde Institute of Pharmacy and Biomedical Sciences (SIPBS).','Strathclyde Institute of Pharmacy and Biomedical Sciences'],
+ ['b','Wolfson Centre','WC',55.8621,-4.2408,'Home to the Department of Biomedical Engineering. Believed to be the first building in the world built for biomedical engineering, now with refurbished labs and teaching spaces.'],
+ ['b','Lord Todd Building','AQ',55.8625,-4.2390,'Biomedical science laboratories and offices, linked to the pharmacy and biomedical sciences buildings. The Lord Todd cafe is here.'],
  ['b','Lord Hope Building','LH',55.8637,-4.2426,'141 St James Road.'],
- ['b','Barony Hall','BH',55.8617,-4.2375,'1 Macleod Street.'],
+ ['b','Barony Hall','BH',55.8617,-4.2375,'Used for university-wide ceremonial events such as inductions and graduations. Also used for exams and lectures. Address: 1 Macleod Street.'],
  ['s','Library study floors','',55.8631,-4.2409,'All floors except floor 2.','Curran Building'],
  ['s','Livingstone Tower rooms','',55.8612,-4.2431,'Often free rooms, on all floors.','Livingstone Tower'],
  ['s','Stenhouse Wing computer room','',55.8632,-4.2432,'Floor 4 has a large computer room.','Strathclyde Business School'],
  ['s','James Weir computer rooms','',55.8624,-4.2454,'Floor 4 rooms are often free.','James Weir Building'],
  ['s','Learning and Teaching Building','',55.8621,-4.2432,'A good place to meet groups and talk.'],
- ['g','Library (Curran Building)','CU',55.8633,-4.2414,'101 St James Road. Mornings are quietest, per the survey.','Andersonian Library Curran Building'],
- ['g','Strathclyde Sport','SH',55.8636,-4.2444,'Gym and sports hall.'],
- ['u','Strath Union','',55.8617,-4.2440,'In the Learning and Teaching Building. Check the Union site for the entrance.']
+ ['g','Library (Curran Building)','CU',55.8633,-4.2414,'The university library, with good spaces for individual and group study. PCs are available for student use. Open 24 hours during exam time for late-night study. Mornings are quietest, per the survey. Address: 101 St James Road.','Andersonian Library Curran Building'],
+ ['g','Strathclyde Sport','SH',55.8636,-4.2444,'Free membership when you live in halls. Weight room, badminton and squash courts, table tennis, basketball courts, swimming pool, sauna and more.'],
+ ['u','Strath Union','',55.8617,-4.2440,'Connected to the Learning and Teaching Building. Check the Union site for the entrance.']
 ].map(function(a,i){return{id:i,cat:a[0],name:a[1],code:a[2],lat:a[3],lon:a[4],note:a[5],q:(a[6]||a[1])+', University of Strathclyde, Glasgow'}});
 function gSearch(p){return 'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(p.q)}
 function gWalk(p){return 'https://www.google.com/maps/dir/?api=1&travelmode=walking&destination='+encodeURIComponent(p.q)}
@@ -573,9 +660,19 @@ function route(){
 }
 window.addEventListener('hashchange',route);route();
 
+// Feedback form. To collect responses, create a Google Form with two short-answer questions, open its pre-filled link
+// to read the two entry.NNNN ids, and paste the form's /formResponse address and the ids below.
+var FB={url:'',useful:'',missing:''};
 document.getElementById('fb').addEventListener('submit',function(e){
   e.preventDefault();
-  document.getElementById('fb-msg').textContent='Demo only: nothing was sent. On the real site this would be your Google Form.';
+  var msg=document.getElementById('fb-msg'),btn=e.target.querySelector('button');
+  var data=new URLSearchParams();
+  data.append(FB.useful,document.getElementById('fb-useful').value);
+  data.append(FB.missing,document.getElementById('fb-missing').value);
+  btn.disabled=true;
+  var done=function(){msg.textContent='Thank you for your feedback.';e.target.reset();btn.disabled=false};
+  if(FB.url){fetch(FB.url,{method:'POST',mode:'no-cors',body:data}).then(done,function(){msg.textContent='Sorry, that did not send. Please try again.';btn.disabled=false})}
+  else{done()}
 });
 </script>
 </body>
